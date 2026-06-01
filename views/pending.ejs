@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pending Mentor Applications</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            padding:30px;
+        }
+
+        h1{
+            margin-bottom:25px;
+        }
+
+        .card{
+            background:white;
+            border-radius:15px;
+            padding:20px;
+            margin-bottom:20px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .title{
+            font-size:22px;
+            font-weight:bold;
+            margin-bottom:10px;
+        }
+
+        .row{
+            margin:8px 0;
+        }
+
+        .documents{
+            display:flex;
+            gap:15px;
+            margin-top:15px;
+        }
+
+        .documents a{
+            text-decoration:none;
+            background:#2563eb;
+            color:white;
+            padding:8px 15px;
+            border-radius:8px;
+        }
+
+        button{
+            margin-top:20px;
+            background:#16a34a;
+            color:white;
+            border:none;
+            padding:10px 18px;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#15803d;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Pending Mentor Applications</h1>
+
+<% mentors.forEach((mentor)=>{ %>
+
+<div class="card">
+
+    <div class="title">
+        <%= mentor.fullName %>
+    </div>
+
+    <div class="row">
+        <strong>Email:</strong>
+        <%= mentor.email %>
+    </div>
+
+    <div class="row">
+        <strong>Experience:</strong>
+        <%= mentor.mentorProfile.experience %>
+    </div>
+
+    <div class="row">
+        <strong>Hourly Rate:</strong>
+        ₹<%= mentor.mentorProfile.hourlyRate %>/hour
+    </div>
+
+    <div class="row">
+        <strong>Skills:</strong>
+
+        <% mentor.mentorProfile.skills.forEach(skill=>{ %>
+            <span><%= skill.name %>, </span>
+        <% }) %>
+    </div>
+
+    <div class="documents">
+
+        <a href="<%= mentor.mentorProfile.resume %>" target="_blank">
+            Resume
+        </a>
+
+        <a href="<%= mentor.mentorProfile.documents.tenthMarksheet %>" target="_blank">
+            10th Marksheet
+        </a>
+
+        <a href="<%= mentor.mentorProfile.documents.twelfthMarksheet %>" target="_blank">
+            12th Marksheet
+        </a>
+
+        <% if(mentor.mentorProfile.documents.graduationProof){ %>
+            <a href="<%= mentor.mentorProfile.documents.graduationProof %>" target="_blank">
+                Graduation Proof
+            </a>
+        <% } %>
+
+    </div>
+
+    <form action="/admin/approve-mentor/<%= mentor._id %>" method="POST">
+        <button type="submit">
+            Approve Mentor
+        </button>
+    </form>
+
+</div>
+
+<% }) %>
+
+</body>
+</html>
