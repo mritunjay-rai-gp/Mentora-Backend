@@ -15,10 +15,11 @@ const connectDB = require('./config/mongooseConnection');
 const PORT= process.env.PORT || 3000;
 const cors = require('cors')
 app.use(cors({
-    origin: ["http://localhost:5173"] ,
-            
-       
-    credentials: true
+  origin: [
+    "http://localhost:5173",
+    "https://mentora-frontend-sand.vercel.app"
+  ],
+  credentials: true
 }));
 connectDB();
 app.set("view engine","ejs");
